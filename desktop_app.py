@@ -75,27 +75,31 @@ class IncidentDesk(ttk.Frame):
         parent.rowconfigure(0, weight=1)
         form = ttk.Frame(parent, padding=(0, 0, 20, 0))
         form.grid(row=0, column=0, sticky="nsew")
-        form.columnconfigure((0, 1), weight=1)
-        ttk.Label(form, text="Opening details", style="Heading.TLabel").grid(row=0, column=0, sticky="w")
+        form.columnconfigure((0, 1, 2), weight=1, uniform="fields")
+        ttk.Label(form, text="Opening details", style="Heading.TLabel").grid(
+            row=0, column=0, columnspan=3, sticky="w")
+        ttk.Label(form, text="Sample incident").grid(row=1, column=0, columnspan=3, sticky="w", pady=(7, 2))
         self.selected = tk.StringVar(value=next(iter(DEMO_CASES)))
         case = ttk.Combobox(form, textvariable=self.selected, values=tuple(DEMO_CASES), state="readonly")
-        case.grid(row=1, column=0, columnspan=2, sticky="ew", pady=(8, 9))
+        case.grid(row=2, column=0, columnspan=3, sticky="ew", pady=(0, 9))
         case.bind("<<ComboboxSelected>>", self.apply_case)
         for i, (key, label) in enumerate(FIELDS.items()):
-            row, col = divmod(i, 2)
-            ttk.Label(form, text=label).grid(row=2 + 2 * row, column=col, sticky="w", padx=(0, 10))
+            row, col = divmod(i, 3)
+            ttk.Label(form, text=label).grid(row=3 + 2 * row, column=col, sticky="w", padx=(0, 10))
             self.fields[key] = tk.StringVar()
             values = self.bundle["options"][key]
             if key not in ("contact_type", "opened_weekday", "opened_hour"):
                 values = [MISSING, *values]
-            widget = ttk.Combobox(form, values=values, textvariable=self.fields[key], state="readonly", width=18)
-            widget.grid(row=3 + 2 * row, column=col, sticky="ew", padx=(0, 10), pady=(1, 7))
+            widget = ttk.Combobox(form, values=values, textvariable=self.fields[key], state="readonly", width=14)
+            widget.grid(row=4 + 2 * row, column=col, sticky="ew", padx=(0, 10), pady=(1, 7))
         ttk.Label(form, text="Impact and urgency are used only in the SLA assessment.",
-                  style="Muted.TLabel", wraplength=365).grid(row=13, column=0, columnspan=2, sticky="w")
+                  style="Muted.TLabel", wraplength=365).grid(row=11, column=0, columnspan=3, sticky="w")
         ttk.Button(form, text="Assess incident", command=self.run_prediction,
-                   style="Primary.TButton").grid(row=14, column=0, columnspan=2, sticky="ew", pady=(10, 4))
-        ttk.Button(form, text="Clear", command=self.clear).grid(row=15, column=0, sticky="ew", padx=(0, 8))
-        ttk.Button(form, text="Import JSON", command=self.import_json).grid(row=15, column=1, sticky="ew")
+                   style="Primary.TButton").grid(row=12, column=0, sticky="ew", padx=(0, 8), pady=(10, 4))
+        ttk.Button(form, text="Clear", command=self.clear).grid(
+            row=12, column=1, sticky="ew", padx=(0, 8), pady=(10, 4))
+        ttk.Button(form, text="Import JSON", command=self.import_json).grid(
+            row=12, column=2, sticky="ew", pady=(10, 4))
 
         results = ttk.Frame(parent, padding=(8, 0, 0, 0))
         results.grid(row=0, column=1, sticky="nsew")
@@ -246,6 +250,8 @@ def main():
         return
     if "--ui-smoke" in sys.argv:
         app = root.winfo_children()[0]
+        root.geometry("930x660")
+        root.update_idletasks()
         app.run_prediction()
         if app.result is None or "disabled" in app.export.state():
             raise RuntimeError("Desktop prediction smoke test failed.")
