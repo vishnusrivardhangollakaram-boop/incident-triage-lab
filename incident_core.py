@@ -8,6 +8,8 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.pipeline import Pipeline
 
 VERSION = "1.0.0"
 PRIORITIES = ("Critical", "High", "Moderate", "Low")
@@ -62,6 +64,12 @@ def load_bundle():
     bundle = joblib.load(path)
     if bundle.get("version") != VERSION:
         raise RuntimeError("The trained model bundle does not match this app version.")
+    for task in ("priority", "sla"):
+        pipeline = bundle[task]
+        if isinstance(pipeline, Pipeline) and isinstance(pipeline[-1], RandomForestClassifier):
+            # Interactive predictions are small, and packaged macOS apps can stall
+            # when joblib starts additional workers inside the frozen process.
+            pipeline[-1].n_jobs = 1
     return bundle
 
 
