@@ -197,4 +197,4 @@ with method:
              "The deployed models omit staff and caller identifiers.")
     st.write("The dataset covers a single organization. Rare priorities, drift and differences "
              "in SLA policy can reduce generalization. Use the output as analyst decision support.")
-    st.markdown("Amaral, Fantinato & Peres · [UCI incident management event log](https://doi.org/10.24432/C5QG6C) · CC BY 4.0")
+    st.markdown("Amaral, Fantinato & Peres · [UCI incident management event log](https://doi.org/10.24432/C57S4H) · CC BY 4.0")
