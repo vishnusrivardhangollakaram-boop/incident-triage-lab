@@ -15,7 +15,7 @@ analysis = Analysis(
 )
 pyz = PYZ(analysis.pure)
 if sys.platform == "darwin":
-    executable = EXE(pyz, analysis.scripts, [], exclude_binaries=True, name=name, console=False)
+    executable = EXE(pyz, analysis.scripts, [], exclude_binaries=True, name=name, console=True)
     collection = COLLECT(executable, analysis.binaries, analysis.datas, name=name)
     app = BUNDLE(collection, name=f"{name}.app", bundle_identifier="org.incidenttriagelab.desktop",
                  version="1.0.0", info_plist={"NSHighResolutionCapable": True})
