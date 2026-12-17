@@ -1,0 +1,13 @@
+{
+  "contact_type": "Phone",
+  "category": "Category 42",
+  "subcategory": "Subcategory 174",
+  "location": "Location 204",
+  "u_symptom": "Symptom 491",
+  "knowledge": false,
+  "notify": "Do Not Notify",
+  "opened_hour": 10,
+  "opened_weekday": "Monday",
+  "impact": "2 - Medium",
+  "urgency": "2 - Medium"
+}

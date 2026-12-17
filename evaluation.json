@@ -1,0 +1,1136 @@
+{
+  "version": "1.0.0",
+  "audit": {
+    "events": 141712,
+    "incidents": 24918,
+    "duplicates_removed": 0,
+    "impossible_feature_events_excluded": 5,
+    "priority_lookup_is_deterministic": true,
+    "first_state_counts": {
+      "New": 16396,
+      "Active": 6503,
+      "Resolved": 1819,
+      "Awaiting User Info": 194,
+      "Awaiting Problem": 6
+    },
+    "priority_changed_rate": 0.014768440484790112,
+    "breach_rate": 0.3657998234208203,
+    "priority_counts": {
+      "Critical": 270,
+      "High": 408,
+      "Moderate": 23466,
+      "Low": 774
+    }
+  },
+  "training": 13631,
+  "calibration": 2062,
+  "holdout": 4984,
+  "opening_train_candidates": 19934,
+  "train_breach_prevalence": 0.4070867874697381,
+  "test_breach_prevalence": 0.23013643659711075,
+  "train_end": "2016-04-27T15:09:00",
+  "test_start": "2016-05-11T00:29:00",
+  "test_end": "2017-02-16T14:17:00",
+  "folds": [
+    {
+      "fit": 6891,
+      "validate": 2270,
+      "validation_start": "2016-04-04T10:57:00"
+    },
+    {
+      "fit": 9773,
+      "validate": 1908,
+      "validation_start": "2016-04-12T15:27:00"
+    },
+    {
+      "fit": 12277,
+      "validate": 65,
+      "validation_start": "2016-04-20T20:44:00"
+    }
+  ],
+  "priority": {
+    "selected": {
+      "family": "XGBoost",
+      "variant": "ticket fields"
+    },
+    "candidates": [
+      {
+        "family": "Majority",
+        "variant": "ticket fields",
+        "setting": null,
+        "cv": 0.24522344377455685,
+        "cv_folds": [
+          0.2460281942268964,
+          0.2435483870967742,
+          0.24609375
+        ],
+        "holdout": {
+          "accuracy": 0.9460272873194222,
+          "macro_f1": 0.24306629549438086,
+          "confusion": [
+            [
+              0,
+              0,
+              58,
+              0
+            ],
+            [
+              0,
+              0,
+              80,
+              0
+            ],
+            [
+              0,
+              0,
+              4715,
+              0
+            ],
+            [
+              0,
+              0,
+              131,
+              0
+            ]
+          ],
+          "classes": {
+            "Critical": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 58.0
+            },
+            "High": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 80.0
+            },
+            "Moderate": {
+              "precision": 0.9460272873194222,
+              "recall": 1.0,
+              "f1-score": 0.9722651819775234,
+              "support": 4715.0
+            },
+            "Low": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 131.0
+            },
+            "accuracy": 0.9460272873194222,
+            "macro avg": {
+              "precision": 0.23650682182985555,
+              "recall": 0.25,
+              "f1-score": 0.24306629549438086,
+              "support": 4984.0
+            },
+            "weighted avg": {
+              "precision": 0.8949676283529446,
+              "recall": 0.9460272873194222,
+              "f1-score": 0.9197893926613208,
+              "support": 4984.0
+            }
+          }
+        }
+      },
+      {
+        "family": "Logistic regression",
+        "variant": "ticket fields",
+        "setting": 1.0,
+        "cv": 0.24959045641589442,
+        "cv_folds": [
+          0.22461047898268294,
+          0.28938595646094034,
+          0.23477493380406
+        ],
+        "holdout": {
+          "accuracy": 0.5563804173354735,
+          "macro_f1": 0.2313738194644091,
+          "confusion": [
+            [
+              31,
+              9,
+              12,
+              6
+            ],
+            [
+              22,
+              18,
+              33,
+              7
+            ],
+            [
+              722,
+              477,
+              2685,
+              831
+            ],
+            [
+              12,
+              7,
+              73,
+              39
+            ]
+          ],
+          "classes": {
+            "Critical": {
+              "precision": 0.03939008894536213,
+              "recall": 0.5344827586206896,
+              "f1-score": 0.07337278106508875,
+              "support": 58.0
+            },
+            "High": {
+              "precision": 0.03522504892367906,
+              "recall": 0.225,
+              "f1-score": 0.06091370558375635,
+              "support": 80.0
+            },
+            "Moderate": {
+              "precision": 0.9579022475918658,
+              "recall": 0.5694591728525981,
+              "f1-score": 0.7142857142857143,
+              "support": 4715.0
+            },
+            "Low": {
+              "precision": 0.044167610419026046,
+              "recall": 0.29770992366412213,
+              "f1-score": 0.07692307692307693,
+              "support": 131.0
+            },
+            "accuracy": 0.5563804173354735,
+            "macro avg": {
+              "precision": 0.2691712489699833,
+              "recall": 0.40666296378435246,
+              "f1-score": 0.2313738194644091,
+              "support": 4984.0
+            },
+            "weighted avg": {
+              "precision": 0.9083863730805107,
+              "recall": 0.5563804173354735,
+              "f1-score": 0.6795872358913606,
+              "support": 4984.0
+            }
+          }
+        }
+      },
+      {
+        "family": "Random forest",
+        "variant": "ticket fields",
+        "setting": 15,
+        "cv": 0.27299914072432807,
+        "cv_folds": [
+          0.266161978568695,
+          0.35100058121896816,
+          0.2018348623853211
+        ],
+        "holdout": {
+          "accuracy": 0.7479935794542536,
+          "macro_f1": 0.26694720884619216,
+          "confusion": [
+            [
+              25,
+              5,
+              28,
+              0
+            ],
+            [
+              31,
+              7,
+              41,
+              1
+            ],
+            [
+              601,
+              176,
+              3678,
+              260
+            ],
+            [
+              15,
+              1,
+              97,
+              18
+            ]
+          ],
+          "classes": {
+            "Critical": {
+              "precision": 0.03720238095238095,
+              "recall": 0.43103448275862066,
+              "f1-score": 0.0684931506849315,
+              "support": 58.0
+            },
+            "High": {
+              "precision": 0.037037037037037035,
+              "recall": 0.0875,
+              "f1-score": 0.05204460966542751,
+              "support": 80.0
+            },
+            "Moderate": {
+              "precision": 0.9568158168574402,
+              "recall": 0.7800636267232237,
+              "f1-score": 0.8594461969856292,
+              "support": 4715.0
+            },
+            "Low": {
+              "precision": 0.06451612903225806,
+              "recall": 0.13740458015267176,
+              "f1-score": 0.08780487804878048,
+              "support": 131.0
+            },
+            "accuracy": 0.7479935794542536,
+            "macro avg": {
+              "precision": 0.27389284096977906,
+              "recall": 0.35900067240862904,
+              "f1-score": 0.26694720884619216,
+              "support": 4984.0
+            },
+            "weighted avg": {
+              "precision": 0.9078970486445138,
+              "recall": 0.7479935794542536,
+              "f1-score": 0.8169998854985137,
+              "support": 4984.0
+            }
+          }
+        }
+      },
+      {
+        "family": "XGBoost",
+        "variant": "ticket fields",
+        "setting": 5,
+        "cv": 0.27811154093874496,
+        "cv_folds": [
+          0.25481922114321276,
+          0.3202561424137628,
+          0.25925925925925924
+        ],
+        "holdout": {
+          "accuracy": 0.6137640449438202,
+          "macro_f1": 0.2447588393239819,
+          "confusion": [
+            [
+              28,
+              13,
+              14,
+              3
+            ],
+            [
+              32,
+              10,
+              31,
+              7
+            ],
+            [
+              646,
+              350,
+              2974,
+              745
+            ],
+            [
+              8,
+              6,
+              70,
+              47
+            ]
+          ],
+          "classes": {
+            "Critical": {
+              "precision": 0.0392156862745098,
+              "recall": 0.4827586206896552,
+              "f1-score": 0.07253886010362694,
+              "support": 58.0
+            },
+            "High": {
+              "precision": 0.026385224274406333,
+              "recall": 0.125,
+              "f1-score": 0.04357298474945534,
+              "support": 80.0
+            },
+            "Moderate": {
+              "precision": 0.962771123340887,
+              "recall": 0.6307529162248144,
+              "f1-score": 0.7621732444900051,
+              "support": 4715.0
+            },
+            "Low": {
+              "precision": 0.05860349127182045,
+              "recall": 0.35877862595419846,
+              "f1-score": 0.1007502679528403,
+              "support": 131.0
+            },
+            "accuracy": 0.6137640449438202,
+            "macro avg": {
+              "precision": 0.2717438812904059,
+              "recall": 0.39932254071716705,
+              "f1-score": 0.2447588393239819,
+              "support": 4984.0
+            },
+            "weighted avg": {
+              "precision": 0.9132279758536848,
+              "recall": 0.6137640449438202,
+              "f1-score": 0.7252283759105465,
+              "support": 4984.0
+            }
+          }
+        }
+      },
+      {
+        "family": "Logistic regression",
+        "variant": "with opened-by code",
+        "setting": 0.3,
+        "cv": 0.34146387089908076,
+        "cv_folds": [
+          0.3129484216402807,
+          0.38505430216807274,
+          0.3263888888888889
+        ],
+        "holdout": {
+          "accuracy": 0.7004414125200642,
+          "macro_f1": 0.3286041986517574,
+          "confusion": [
+            [
+              34,
+              7,
+              12,
+              5
+            ],
+            [
+              20,
+              19,
+              32,
+              9
+            ],
+            [
+              574,
+              356,
+              3326,
+              459
+            ],
+            [
+              14,
+              1,
+              4,
+              112
+            ]
+          ],
+          "classes": {
+            "Critical": {
+              "precision": 0.0529595015576324,
+              "recall": 0.5862068965517241,
+              "f1-score": 0.09714285714285714,
+              "support": 58.0
+            },
+            "High": {
+              "precision": 0.04960835509138381,
+              "recall": 0.2375,
+              "f1-score": 0.08207343412526998,
+              "support": 80.0
+            },
+            "Moderate": {
+              "precision": 0.9857735625370481,
+              "recall": 0.7054082714740191,
+              "f1-score": 0.822351341327729,
+              "support": 4715.0
+            },
+            "Low": {
+              "precision": 0.19145299145299147,
+              "recall": 0.8549618320610687,
+              "f1-score": 0.3128491620111732,
+              "support": 131.0
+            },
+            "accuracy": 0.7004414125200642,
+            "macro avg": {
+              "precision": 0.31994860265976394,
+              "recall": 0.596019250021703,
+              "f1-score": 0.3286041986517574,
+              "support": 4984.0
+            },
+            "weighted avg": {
+              "precision": 0.9390134447713034,
+              "recall": 0.7004414125200642,
+              "f1-score": 0.7886376354390074,
+              "support": 4984.0
+            }
+          }
+        }
+      },
+      {
+        "family": "Random forest",
+        "variant": "with opened-by code",
+        "setting": 15,
+        "cv": 0.3973476053646998,
+        "cv_folds": [
+          0.34757838290201093,
+          0.5111310998587552,
+          0.33333333333333337
+        ],
+        "holdout": {
+          "accuracy": 0.7855136436597111,
+          "macro_f1": 0.3699796690209044,
+          "confusion": [
+            [
+              37,
+              2,
+              18,
+              1
+            ],
+            [
+              30,
+              5,
+              44,
+              1
+            ],
+            [
+              638,
+              55,
+              3765,
+              257
+            ],
+            [
+              18,
+              0,
+              5,
+              108
+            ]
+          ],
+          "classes": {
+            "Critical": {
+              "precision": 0.051175656984785614,
+              "recall": 0.6379310344827587,
+              "f1-score": 0.09475032010243278,
+              "support": 58.0
+            },
+            "High": {
+              "precision": 0.08064516129032258,
+              "recall": 0.0625,
+              "f1-score": 0.07042253521126761,
+              "support": 80.0
+            },
+            "Moderate": {
+              "precision": 0.9825156576200418,
+              "recall": 0.7985153764581124,
+              "f1-score": 0.881010881010881,
+              "support": 4715.0
+            },
+            "Low": {
+              "precision": 0.29427792915531337,
+              "recall": 0.8244274809160306,
+              "f1-score": 0.43373493975903615,
+              "support": 131.0
+            },
+            "accuracy": 0.7855136436597111,
+            "macro avg": {
+              "precision": 0.35215360126261586,
+              "recall": 0.5808434729642254,
+              "f1-score": 0.3699796690209044,
+              "support": 4984.0
+            },
+            "weighted avg": {
+              "precision": 0.9391114637652863,
+              "recall": 0.7855136436597111,
+              "f1-score": 0.8470936802683748,
+              "support": 4984.0
+            }
+          }
+        }
+      },
+      {
+        "family": "XGBoost",
+        "variant": "with opened-by code",
+        "setting": 5,
+        "cv": 0.38960761414549167,
+        "cv_folds": [
+          0.35953259260889847,
+          0.4357783450656719,
+          0.3735119047619047
+        ],
+        "holdout": {
+          "accuracy": 0.7668539325842697,
+          "macro_f1": 0.360003576589763,
+          "confusion": [
+            [
+              34,
+              7,
+              16,
+              1
+            ],
+            [
+              21,
+              11,
+              43,
+              5
+            ],
+            [
+              533,
+              208,
+              3667,
+              307
+            ],
+            [
+              17,
+              0,
+              4,
+              110
+            ]
+          ],
+          "classes": {
+            "Critical": {
+              "precision": 0.05619834710743802,
+              "recall": 0.5862068965517241,
+              "f1-score": 0.10256410256410256,
+              "support": 58.0
+            },
+            "High": {
+              "precision": 0.048672566371681415,
+              "recall": 0.1375,
+              "f1-score": 0.0718954248366013,
+              "support": 80.0
+            },
+            "Moderate": {
+              "precision": 0.9831099195710455,
+              "recall": 0.7777306468716861,
+              "f1-score": 0.8684428656009473,
+              "support": 4715.0
+            },
+            "Low": {
+              "precision": 0.26004728132387706,
+              "recall": 0.8396946564885496,
+              "f1-score": 0.3971119133574007,
+              "support": 131.0
+            },
+            "accuracy": 0.7668539325842697,
+            "macro avg": {
+              "precision": 0.3370070285935105,
+              "recall": 0.58528304997799,
+              "f1-score": 0.360003576589763,
+              "support": 4984.0
+            },
+            "weighted avg": {
+              "precision": 0.9383191761783453,
+              "recall": 0.7668539325842697,
+              "f1-score": 0.8343559638631486,
+              "support": 4984.0
+            }
+          }
+        }
+      }
+    ],
+    "global_shap": {
+      "category": 0.08471182749429029,
+      "opened_hour": 0.06794350422699101,
+      "subcategory": 0.057196073226160965,
+      "u_symptom": 0.055001456372755275,
+      "location": 0.0401471406072781,
+      "knowledge": 0.01990651336275095,
+      "opened_weekday": 0.015684441758035503,
+      "contact_type": 0.0005982466134723055,
+      "notify": 0.0
+    },
+    "global_shap_count": 72
+  },
+  "sla": {
+    "selected": {
+      "family": "Random forest",
+      "variant": "with impact and urgency"
+    },
+    "candidates": [
+      {
+        "family": "Majority",
+        "variant": "ticket fields",
+        "setting": null,
+        "cv": 0.0818499147856641,
+        "cv_folds": [
+          0.16255506607929515,
+          0.06761006289308176,
+          0.015384615384615385
+        ],
+        "holdout": {
+          "accuracy": 0.7698635634028892,
+          "macro_f1": 0.43498469561274233,
+          "confusion": [
+            [
+              3837,
+              0
+            ],
+            [
+              1147,
+              0
+            ]
+          ],
+          "classes": {
+            "Met SLA": {
+              "precision": 0.7698635634028892,
+              "recall": 1.0,
+              "f1-score": 0.8699693912254847,
+              "support": 3837.0
+            },
+            "Breached SLA": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 1147.0
+            },
+            "accuracy": 0.7698635634028892,
+            "macro avg": {
+              "precision": 0.3849317817014446,
+              "recall": 0.5,
+              "f1-score": 0.43498469561274233,
+              "support": 4984.0
+            },
+            "weighted avg": {
+              "precision": 0.5926899062553944,
+              "recall": 0.7698635634028892,
+              "f1-score": 0.6697577355802938,
+              "support": 4984.0
+            }
+          },
+          "average_precision": 0.23013643659711075,
+          "brier": 0.23013643659711075,
+          "threshold": 0.5
+        }
+      },
+      {
+        "family": "Logistic regression",
+        "variant": "ticket fields",
+        "setting": 0.3,
+        "cv": 0.11811972629006233,
+        "cv_folds": [
+          0.20810805697015217,
+          0.11399305738390578,
+          0.03225806451612903
+        ],
+        "raw_brier": 0.18583391295227727,
+        "holdout": {
+          "accuracy": 0.7463884430176565,
+          "macro_f1": 0.5880387304445496,
+          "confusion": [
+            [
+              3405,
+              432
+            ],
+            [
+              832,
+              315
+            ]
+          ],
+          "classes": {
+            "Met SLA": {
+              "precision": 0.8036346471560066,
+              "recall": 0.887412040656763,
+              "f1-score": 0.8434481050284865,
+              "support": 3837.0
+            },
+            "Breached SLA": {
+              "precision": 0.42168674698795183,
+              "recall": 0.2746294681778553,
+              "f1-score": 0.3326293558606125,
+              "support": 1147.0
+            },
+            "accuracy": 0.7463884430176565,
+            "macro avg": {
+              "precision": 0.6126606970719792,
+              "recall": 0.5810207544173092,
+              "f1-score": 0.5880387304445496,
+              "support": 4984.0
+            },
+            "weighted avg": {
+              "precision": 0.7157345184455814,
+              "recall": 0.7463884430176565,
+              "f1-score": 0.7258900983479987,
+              "support": 4984.0
+            }
+          },
+          "average_precision": 0.3710206894664723,
+          "brier": 0.20059703019857783,
+          "threshold": 0.08957898533921775
+        }
+      },
+      {
+        "family": "Random forest",
+        "variant": "ticket fields",
+        "setting": 8,
+        "cv": 0.14052716636020796,
+        "cv_folds": [
+          0.21184035497103948,
+          0.09863003299847328,
+          0.1111111111111111
+        ],
+        "raw_brier": 0.20255120128597295,
+        "holdout": {
+          "accuracy": 0.7556179775280899,
+          "macro_f1": 0.5838538491849021,
+          "confusion": [
+            [
+              3484,
+              353
+            ],
+            [
+              865,
+              282
+            ]
+          ],
+          "classes": {
+            "Met SLA": {
+              "precision": 0.8011037020004599,
+              "recall": 0.908001042481105,
+              "f1-score": 0.8512093818714879,
+              "support": 3837.0
+            },
+            "Breached SLA": {
+              "precision": 0.4440944881889764,
+              "recall": 0.24585876198779424,
+              "f1-score": 0.3164983164983165,
+              "support": 1147.0
+            },
+            "accuracy": 0.7556179775280899,
+            "macro avg": {
+              "precision": 0.6225990950947181,
+              "recall": 0.5769299022344496,
+              "f1-score": 0.5838538491849021,
+              "support": 4984.0
+            },
+            "weighted avg": {
+              "precision": 0.718942873701549,
+              "recall": 0.7556179775280899,
+              "f1-score": 0.7281528826774615,
+              "support": 4984.0
+            }
+          },
+          "average_precision": 0.37924827324494736,
+          "brier": 0.20355523051650076,
+          "threshold": 0.07546063456483183
+        }
+      },
+      {
+        "family": "XGBoost",
+        "variant": "ticket fields",
+        "setting": 5,
+        "cv": 0.10754986424852571,
+        "cv_folds": [
+          0.19949538289954089,
+          0.09612718281900923,
+          0.02702702702702703
+        ],
+        "raw_brier": 0.18707233667373657,
+        "holdout": {
+          "accuracy": 0.7520064205457464,
+          "macro_f1": 0.597489681474326,
+          "confusion": [
+            [
+              3418,
+              419
+            ],
+            [
+              817,
+              330
+            ]
+          ],
+          "classes": {
+            "Met SLA": {
+              "precision": 0.8070838252656435,
+              "recall": 0.8908001042481105,
+              "f1-score": 0.8468780971258671,
+              "support": 3837.0
+            },
+            "Breached SLA": {
+              "precision": 0.44058744993324434,
+              "recall": 0.2877070619006103,
+              "f1-score": 0.34810126582278483,
+              "support": 1147.0
+            },
+            "accuracy": 0.7520064205457464,
+            "macro avg": {
+              "precision": 0.6238356375994439,
+              "recall": 0.5892535830743604,
+              "f1-score": 0.597489681474326,
+              "support": 4984.0
+            },
+            "weighted avg": {
+              "precision": 0.7227396554208879,
+              "recall": 0.7520064205457464,
+              "f1-score": 0.7320913745125776,
+              "support": 4984.0
+            }
+          },
+          "average_precision": 0.37685610283977344,
+          "brier": 0.20143605699503087,
+          "threshold": 0.0801167767260655
+        }
+      },
+      {
+        "family": "Logistic regression",
+        "variant": "with impact and urgency",
+        "setting": 0.3,
+        "cv": 0.20291682195034288,
+        "cv_folds": [
+          0.2435608637272938,
+          0.3395485764827092,
+          0.02564102564102564
+        ],
+        "raw_brier": 0.1789711749066097,
+        "holdout": {
+          "accuracy": 0.7794943820224719,
+          "macro_f1": 0.5877629768221777,
+          "confusion": [
+            [
+              3642,
+              195
+            ],
+            [
+              904,
+              243
+            ]
+          ],
+          "classes": {
+            "Met SLA": {
+              "precision": 0.8011438627364716,
+              "recall": 0.9491790461297889,
+              "f1-score": 0.868901347966122,
+              "support": 3837.0
+            },
+            "Breached SLA": {
+              "precision": 0.5547945205479452,
+              "recall": 0.2118570183086312,
+              "f1-score": 0.30662460567823346,
+              "support": 1147.0
+            },
+            "accuracy": 0.7794943820224719,
+            "macro avg": {
+              "precision": 0.6779691916422084,
+              "recall": 0.5805180322192101,
+              "f1-score": 0.5877629768221777,
+              "support": 4984.0
+            },
+            "weighted avg": {
+              "precision": 0.744449902967162,
+              "recall": 0.7794943820224719,
+              "f1-score": 0.7395009821145553,
+              "support": 4984.0
+            }
+          },
+          "average_precision": 0.4340517512371309,
+          "brier": 0.1958691115731362,
+          "threshold": 0.11708678886632143
+        }
+      },
+      {
+        "family": "Random forest",
+        "variant": "with impact and urgency",
+        "setting": 8,
+        "cv": 0.27107118157147336,
+        "cv_folds": [
+          0.2734222256235579,
+          0.4147913190908622,
+          0.125
+        ],
+        "raw_brier": 0.19873198597758487,
+        "holdout": {
+          "accuracy": 0.7825040128410915,
+          "macro_f1": 0.5407779137766897,
+          "confusion": [
+            [
+              3758,
+              79
+            ],
+            [
+              1005,
+              142
+            ]
+          ],
+          "classes": {
+            "Met SLA": {
+              "precision": 0.7889985303380223,
+              "recall": 0.979410998175658,
+              "f1-score": 0.873953488372093,
+              "support": 3837.0
+            },
+            "Breached SLA": {
+              "precision": 0.6425339366515838,
+              "recall": 0.12380122057541412,
+              "f1-score": 0.20760233918128654,
+              "support": 1147.0
+            },
+            "accuracy": 0.7825040128410915,
+            "macro avg": {
+              "precision": 0.715766233494803,
+              "recall": 0.5516061093755361,
+              "f1-score": 0.5407779137766897,
+              "support": 4984.0
+            },
+            "weighted avg": {
+              "precision": 0.7552916906593816,
+              "recall": 0.7825040128410915,
+              "f1-score": 0.7206018093749311,
+              "support": 4984.0
+            }
+          },
+          "average_precision": 0.45409901418636,
+          "brier": 0.1967503038041066,
+          "threshold": 0.1370491807600016
+        }
+      },
+      {
+        "family": "XGBoost",
+        "variant": "with impact and urgency",
+        "setting": 5,
+        "cv": 0.23996403357402765,
+        "cv_folds": [
+          0.26094786178777407,
+          0.42446148031361935,
+          0.034482758620689655
+        ],
+        "raw_brier": 0.17902322113513947,
+        "holdout": {
+          "accuracy": 0.7823033707865169,
+          "macro_f1": 0.4986080533098198,
+          "confusion": [
+            [
+              3824,
+              13
+            ],
+            [
+              1072,
+              75
+            ]
+          ],
+          "classes": {
+            "Met SLA": {
+              "precision": 0.7810457516339869,
+              "recall": 0.9966119364086526,
+              "f1-score": 0.875758616741097,
+              "support": 3837.0
+            },
+            "Breached SLA": {
+              "precision": 0.8522727272727273,
+              "recall": 0.06538796861377506,
+              "f1-score": 0.1214574898785425,
+              "support": 1147.0
+            },
+            "accuracy": 0.7823033707865169,
+            "macro avg": {
+              "precision": 0.8166592394533572,
+              "recall": 0.5309999525112139,
+              "f1-score": 0.4986080533098198,
+              "support": 4984.0
+            },
+            "weighted avg": {
+              "precision": 0.7974376739970759,
+              "recall": 0.7823033707865169,
+              "f1-score": 0.7021664432837635,
+              "support": 4984.0
+            }
+          },
+          "average_precision": 0.4628181514729719,
+          "brier": 0.19378548827446207,
+          "threshold": 0.40460359165993615
+        }
+      }
+    ],
+    "global_shap": {
+      "knowledge": 0.1681019387941653,
+      "category": 0.01941711204495171,
+      "u_symptom": 0.011751675604185212,
+      "subcategory": 0.010769475645649075,
+      "location": 0.01019361650319511,
+      "urgency": 0.004503309562644993,
+      "impact": 0.003676906679063993,
+      "opened_hour": 0.0018097727097018616,
+      "opened_weekday": 0.0012430258595715858,
+      "contact_type": 0.0003901374553419546,
+      "notify": 0.0
+    },
+    "global_shap_count": 72,
+    "by_month": [
+      {
+        "month": "2016-05",
+        "incidents": 4710,
+        "prevalence": 0.22335456475583865,
+        "average_precision": 0.44081745965434016
+      },
+      {
+        "month": "2016-06",
+        "incidents": 5,
+        "prevalence": 0.2,
+        "average_precision": 1.0
+      },
+      {
+        "month": "2016-07",
+        "incidents": 14,
+        "prevalence": 0.21428571428571427,
+        "average_precision": 0.7777777777777777
+      },
+      {
+        "month": "2016-08",
+        "incidents": 15,
+        "prevalence": 0.5333333333333333,
+        "average_precision": 0.6385416666666667
+      },
+      {
+        "month": "2016-09",
+        "incidents": 12,
+        "prevalence": 0.4166666666666667,
+        "average_precision": 0.8166666666666667
+      },
+      {
+        "month": "2016-10",
+        "incidents": 16,
+        "prevalence": 0.5625,
+        "average_precision": 0.7158427991761325
+      },
+      {
+        "month": "2016-11",
+        "incidents": 26,
+        "prevalence": 0.34615384615384615,
+        "average_precision": 0.5804093567251463
+      },
+      {
+        "month": "2016-12",
+        "incidents": 37,
+        "prevalence": 0.3783783783783784,
+        "average_precision": 0.464247674340842
+      },
+      {
+        "month": "2017-01",
+        "incidents": 94,
+        "prevalence": 0.43617021276595747,
+        "average_precision": 0.7120841470098676
+      },
+      {
+        "month": "2017-02",
+        "incidents": 55,
+        "prevalence": 0.09090909090909091,
+        "average_precision": 0.2783088235294118
+      }
+    ],
+    "by_priority": [
+      {
+        "priority": "Critical",
+        "incidents": 58,
+        "prevalence": 1.0,
+        "alert_rate": 0.6379310344827587,
+        "average_precision": null
+      },
+      {
+        "priority": "High",
+        "incidents": 80,
+        "prevalence": 0.9875,
+        "alert_rate": 0.625,
+        "average_precision": 0.9885245707159368
+      },
+      {
+        "priority": "Moderate",
+        "incidents": 4715,
+        "prevalence": 0.21336161187698832,
+        "alert_rate": 0.028419936373276777,
+        "average_precision": 0.3496060048185534
+      },
+      {
+        "priority": "Low",
+        "incidents": 131,
+        "prevalence": 0.030534351145038167,
+        "alert_rate": 0.0,
+        "average_precision": 0.2841849541021228
+      }
+    ]
+  }
+}
