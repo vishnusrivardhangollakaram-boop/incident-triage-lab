@@ -1,6 +1,14 @@
 """Native Tkinter interface for Windows and macOS."""
 import json
 import sys
+
+if "--self-test" in sys.argv and sys.stderr is not None:
+    import faulthandler
+
+    faulthandler.enable()
+    faulthandler.dump_traceback_later(35, exit=True)
+    print("Starting packaged prediction validation.", file=sys.stderr, flush=True)
+
 import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
@@ -236,10 +244,15 @@ class IncidentDesk(ttk.Frame):
 
 def main():
     if "--self-test" in sys.argv:
-        result = predict(next(iter(DEMO_CASES.values())))
+        bundle = load_bundle()
+        if sys.stderr is not None:
+            print("Loaded the trained model bundle.", file=sys.stderr, flush=True)
+        result = predict(next(iter(DEMO_CASES.values())), bundle)
         if result["predicted_priority"] not in PRIORITIES or not 0 <= result["sla_breach_probability"] <= 1:
             raise RuntimeError("Packaged engine smoke test failed.")
         load_metrics()
+        if sys.stderr is not None:
+            faulthandler.cancel_dump_traceback_later()
         return
     root = tk.Tk()
     try:
