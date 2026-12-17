@@ -1,0 +1,97 @@
+name: Desktop builds and web tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "*.py"
+      - "*.spec"
+      - "*.joblib"
+      - "evaluation.json"
+      - "requirements*.txt"
+      - ".github/workflows/desktop.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest -v
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb python3-tk
+          xvfb-run -a python desktop_app.py --ui-smoke
+
+  binaries:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-2022
+            name: Incident-Triage-Lab-Windows-x64
+          - runner: macos-15
+            name: Incident-Triage-Lab-macOS-arm64
+          - runner: macos-15-intel
+            name: Incident-Triage-Lab-macOS-x64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-model.txt
+      - run: python -m pip install -r requirements-model.txt pyinstaller==6.16.0
+      - run: python -m PyInstaller --noconfirm --clean desktop.spec
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $app = Start-Process "dist/Incident-Triage-Lab.exe" -ArgumentList "--self-test" -Wait -PassThru
+          if ($app.ExitCode -ne 0) { exit $app.ExitCode }
+          Copy-Item "dist/Incident-Triage-Lab.exe" "dist/${{ matrix.name }}.exe"
+      - if: runner.os == 'macOS'
+        run: |
+          "dist/Incident Triage Lab.app/Contents/MacOS/Incident Triage Lab" --self-test
+          ditto -c -k --keepParent "dist/Incident Triage Lab.app" "dist/${{ matrix.name }}.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: dist/${{ matrix.name }}.*
+          if-no-files-found: error
+
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: [acceptance, binaries]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: assets
+          merge-multiple: true
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_COMMIT: ${{ github.sha }}
+        run: |
+          tag="desktop-1.0.0-${RELEASE_COMMIT:0:7}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" assets/* --clobber
+          else
+            gh release create "$tag" assets/* --target "$RELEASE_COMMIT" --title "Incident Triage Lab 1.0.0" \
+              --notes "Windows x64 and macOS apps. See the repository README for install and usage details."
+          fi
