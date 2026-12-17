@@ -63,4 +63,4 @@ An analyst makes the final decision. This dataset covers one organization and ha
 
 ## Data attribution
 
-Amaral, C. A. L., Fantinato, M., and Peres, S. M. (2018). [Incident management process enriched event log](https://doi.org/10.24432/C5QG6C), UCI Machine Learning Repository. Source data licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The preprocessing and experiments described here derive from that data.
+Amaral, C. A. L., Fantinato, M., and Peres, S. M. (2018). [Incident management process enriched event log](https://doi.org/10.24432/C57S4H), UCI Machine Learning Repository. Source data licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The preprocessing and experiments described here derive from that data.
