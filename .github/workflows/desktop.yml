@@ -47,6 +47,7 @@ jobs:
           - runner: macos-15-intel
             name: Incident-Triage-Lab-macOS-x64
     runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -64,7 +65,8 @@ jobs:
           Copy-Item "dist/Incident-Triage-Lab.exe" "dist/${{ matrix.name }}.exe"
       - if: runner.os == 'macOS'
         run: |
-          "dist/Incident Triage Lab.app/Contents/MacOS/Incident Triage Lab" --self-test
+          python -c 'import subprocess; subprocess.run(["dist/Incident Triage Lab.app/Contents/MacOS/Incident Triage Lab", "--self-test"], check=True, timeout=80)'
+          echo "Packaged prediction smoke test passed."
           ditto -c -k --keepParent "dist/Incident Triage Lab.app" "dist/${{ matrix.name }}.zip"
       - uses: actions/upload-artifact@v4
         with:
